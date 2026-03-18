@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Tiny5&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap");
 @import url("https://626519dd5f98673749ad2de108274064.cdn.bubble.io/f1750689526219x613738067802198640/Affairs.css");
 @import url("https://626519dd5f98673749ad2de108274064.cdn.bubble.io/f1751832051956x425442997935872000/Figtree.css");
 
@@ -185,8 +186,19 @@ ul {
   min-height: calc(var(--header-height) - 32px);
 }
 
-.brand img {
-  width: 120px;
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-mark {
+  color: var(--paper);
+  font-family: "Hahmlet", serif;
+  font-size: clamp(1.65rem, 2.1vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: lowercase;
 }
 
 .site-nav,
@@ -248,14 +260,17 @@ ul {
 .team-copy h3,
 .blog-shell h2,
 .footer-brand h2 {
-  font-family: "Affairs", serif;
+  font-family: "Hahmlet", serif;
   font-weight: 400;
 }
 
 .hero-card h1 {
+  font-family: "Hahmlet", serif;
+  font-weight: 600;
   max-width: 9ch;
-  font-size: clamp(2.75rem, 4vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.9rem, 4.2vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
 }
 
 .hero-card h1 em,
@@ -331,8 +346,24 @@ ul {
   padding: 120px 0;
 }
 
+.story-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 0 0 24px;
+}
+
+.headline-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+
 .headline-cluster span {
-  position: absolute;
   padding: 8px 14px;
   border: 1px solid rgba(253, 129, 67, 0.55);
   border-radius: 999px;
@@ -342,40 +373,23 @@ ul {
   letter-spacing: 0.08em;
 }
 
-.headline-cluster span:nth-child(1) {
-  left: 64px;
-  top: 108px;
-}
-
-.headline-cluster span:nth-child(2) {
-  left: 126px;
-  top: 164px;
-}
-
-.headline-cluster span:nth-child(3) {
-  right: 98px;
-  top: 134px;
-}
-
-.headline-cluster span:nth-child(4) {
-  right: 158px;
-  top: 92px;
-}
-
-.headline-cluster span:nth-child(5) {
-  right: 78px;
-  top: 198px;
-}
-
 .story h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
   font-size: clamp(4rem, 8vw, 6rem);
   line-height: 1;
   text-align: center;
 }
 
+.story h2 span {
+  display: block;
+  white-space: nowrap;
+}
+
 .story-copy {
   width: min(640px, 100%);
-  margin: 32px auto 0;
+  margin: 16px auto 0;
   color: rgba(255, 248, 236, 0.84);
   font-size: 1rem;
   line-height: 1.6;
@@ -449,15 +463,21 @@ ul {
 }
 
 .quote-mark {
-  font-family: "Affairs", serif;
+  font-family: "Hahmlet", serif;
   font-size: 5rem;
   line-height: 1;
 }
 
 .quote-panel blockquote {
-  max-width: 11ch;
+  width: fit-content;
+  max-width: none;
   font-size: clamp(2rem, 3.2vw, 2.5rem);
   line-height: 1.2;
+}
+
+.quote-panel blockquote span {
+  display: block;
+  white-space: nowrap;
 }
 
 .quote-panel a {
@@ -481,7 +501,7 @@ ul {
 }
 
 .section-heading p {
-  margin-top: 10px;
+  margin-top: 20px;
   max-width: 38rem;
   font-size: 1rem;
   line-height: 1.6;
@@ -510,9 +530,15 @@ ul {
 }
 
 .team-copy h3 {
-  max-width: 11ch;
+  width: fit-content;
+  max-width: none;
   font-size: clamp(2.25rem, 3.6vw, 2.5rem);
   line-height: 1.2;
+}
+
+.team-copy h3 span {
+  display: block;
+  white-space: nowrap;
 }
 
 .team-copy p {
@@ -770,8 +796,16 @@ ul {
   margin-top: 56px;
 }
 
-.footer-wordmark img {
+.footer-wordmark-text {
+  display: block;
   width: 100%;
+  color: var(--butter);
+  font-family: "Hahmlet", serif;
+  font-size: clamp(3.5rem, 13vw, 8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-transform: lowercase;
 }
 
 .footer-legal {
@@ -835,6 +869,10 @@ ul {
     max-width: none;
   }
 
+  .quote-panel blockquote span {
+    white-space: normal;
+  }
+
   .team-showcase {
     grid-template-columns: 1fr;
   }
@@ -874,10 +912,24 @@ ul {
     justify-content: center;
     gap: 10px;
     margin-bottom: 24px;
+    pointer-events: auto;
   }
 
   .headline-cluster span {
     position: static;
+  }
+
+  .story-stage {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .story h2 {
+    margin-top: 0;
+  }
+
+  .story h2 span {
+    white-space: normal;
   }
 
   .feature-grid,
@@ -893,6 +945,10 @@ ul {
   .quote-photo,
   .quote-panel {
     min-height: 420px;
+  }
+
+  .team-copy h3 span {
+    white-space: normal;
   }
 
   .section-heading h2 {
@@ -914,7 +970,7 @@ ul {
   }
 
   .hero-card h1 {
-    font-size: 2.45rem;
+    font-size: 2.6rem;
   }
 
   .story-shell {
